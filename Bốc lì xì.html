@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn Lì Xì Ngẫu Nhiên</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            color: #d32f2f;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover:not(:disabled) {
+            background-color: #45a049;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1976d2;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chọn Lì Xì Ngẫu Nhiên</h1>
+    <p>Nhấn nút để chọn một số tiền lì xì may mắn!</p>
+    <button id="chonButton" type="button">Chọn Lì Xì Ngẫu Nhiên</button>
+    <div id="result"></div>
+
+    <script>
+        // Danh sách số tiền lì xì (đã cập nhật theo yêu cầu)
+        const lixiList = [
+            "50.000 VND",
+            "100.000 VND",
+            "200.000 VND",
+            "Có cái nịt",
+            "2 tỷ (me)"
+        ];
+
+        // Lấy nút và thêm event listener để ngăn reload hoàn toàn
+        const button = document.getElementById("chonButton");
+        button.addEventListener("click", function(event) {
+            // Ngăn mọi hành vi mặc định (như submit form hoặc reload)
+            event.preventDefault();
+            
+            const randomIndex = Math.floor(Math.random() * lixiList.length);
+            const selectedLixi = lixiList[randomIndex];
+            document.getElementById("result").innerText = "Bạn nhận được: " + selectedLixi + " (Đã chọn xong)";
+            
+            // Vô hiệu hóa nút sau khi chọn
+            button.disabled = true;
+            button.innerText = "Đã Chọn";
+        });
+    </script>
+</body>
+</html>
